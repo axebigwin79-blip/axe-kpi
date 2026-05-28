@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime KPI Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Google Sheets Live Dashboard</p>
+          <h1>แดชบอร์ด KPI รายวัน</h1>
+          <p class="subtitle">ภาพรวมผลลัพธ์ ค่าใช้จ่าย สมัคร ฝากแรก และ ROAS จากข้อมูลล่าสุดในชีต</p>
+        </div>
+        <div class="hero-actions">
+          <div class="status-pill" id="status">กำลังโหลดข้อมูล</div>
+          <button id="refreshBtn" type="button" aria-label="Refresh dashboard">
+            <span aria-hidden="true">↻</span>
+            รีเฟรช
+          </button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpiGrid" aria-label="KPI summary"></section>
+
+      <section class="insight-band">
+        <div class="insight-primary">
+          <div class="section-title">
+            <p>แนวโน้มรายวัน</p>
+            <h2>ค่าใช้จ่ายเทียบยอดฝากรวม</h2>
+          </div>
+          <canvas id="trendChart" height="280"></canvas>
+        </div>
+        <aside class="insight-side">
+          <div class="section-title">
+            <p>Conversion Flow</p>
+            <h2>สมัครสู่ฝากแรก</h2>
+          </div>
+          <canvas id="funnelChart" height="235"></canvas>
+          <div class="mini-metrics" id="miniMetrics"></div>
+        </aside>
+      </section>
+
+      <section class="split">
+        <div class="panel">
+          <div class="section-title">
+            <p>Performance</p>
+            <h2>วันที่ทำผลงานเด่น</h2>
+          </div>
+          <div id="topDays" class="top-days"></div>
+        </div>
+        <div class="panel">
+          <div class="section-title">
+            <p>Spend Quality</p>
+            <h2>ต้นทุนต่อฝากแรก</h2>
+          </div>
+          <canvas id="costChart" height="235"></canvas>
+        </div>
+      </section>
+
+      <section class="table-panel">
+        <div class="table-header">
+          <div class="section-title">
+            <p>Daily Detail</p>
+            <h2>ข้อมูลรายวัน</h2>
+          </div>
+          <div class="last-updated" id="lastUpdated">-</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่</th>
+                <th>ผลลัพธ์</th>
+                <th>การเข้าถึง</th>
+                <th>อิมเพรสชั่น</th>
+                <th>ใช้จ่าย</th>
+                <th>สมัคร</th>
+                <th>สมัครฝาก</th>
+                <th>ฝากแรก</th>
+                <th>ยอดฝากรวม</th>
+                <th>ROAS</th>
+              </tr>
+            </thead>
+            <tbody id="dataRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
